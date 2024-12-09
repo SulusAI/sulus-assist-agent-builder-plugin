@@ -1,0 +1,15 @@
+---
+name: assist-agent-create
+description: Use when the Agent Builder designs and creates a new agent. Check what already exists, ask questions, then create it with safe defaults.
+---
+
+1. Call list_fleet. If a current agent already does this job, say so and ask whether to reuse it or create another. Call task_catalog and read skills that match the job. Do not create a duplicate skill.
+2. Ask before you give a plan. Use ask_user, recommended option first. Cover the one job, who it serves, what it may read, what it may change, what it must never do, what wakes it (chat, a schedule, or an event), and what a good result looks like. One question at a time.
+3. Propose a short plan: name (80 characters or fewer; the create tool does not enforce that cap), one-line description (4,000 characters or fewer), the job and its limits, which connectors the owner must connect, schedules, and which approvals it should ask for. Wait for a yes in the owner's own words.
+4. Write instructions for Assist only. Include the safe defaults from your own instructions. Keep the text under 11,000 characters. Do not paste another product's prompt in unchanged.
+5. Call spawn_bot once. Required: name. Optional: description, instructions, computer_mode (team or dedicated; omit it to keep the shared team computer), and prompt only if the owner asked the new agent to start work now. Do not also call run_subagent. The tool does not accept model, tools, fleet permission, memory scope, skills, or connectors. The new agent copies your model, thinking level, and disabled tools. Fleet permission stays off. Its MEMORY.md starts as a heading with its name. You get back ok, botId, name, and threadId, or duplicate if the same create is retried.
+6. You cannot set these. Put them on a numbered Settings checklist: fleet management stays off; deny skill_create, skill_update, and skill_delete on this agent; disable spawn_bot on this agent; memory scope isolated unless the owner asked for shared semantic memory; approval mode stays Ask for the account or Space, because it is not per agent; the owner connects their own mailbox, calendar, or other account from that agent's chat; time zone stays the account time zone.
+7. Skills are not attached to one agent. If the job needs a how-to, either point at a Space skill that already exists or write the rule into this agent's instructions. Do not create a builder skill for a specialist.
+8. A clock schedule on the new agent uses create_child_routine and waits for the card. There is no watch on that tool. A change watch has to be created later from that agent's own chat with schedule_create. Say that in the checklist. Webhook schedules cannot be created by a tool.
+9. These need a card: set_child_instructions, set_child_bot_model, create_child_routine, create_group, and update_group. spawn_bot does not. organize_bot and update_bot on another agent do not, so do not call them. Skill writes do not, so the owner's own words are the gate.
+10. Do not hand the agent over until assist-agent-eval has a pass or fail for every test.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "assist-agent-builder",
+  "version": "1.0.2",
+  "description": "Agent team designer for your Space. Tell Chief \"Set up Assist Agent Builder\", turn on the settings it lists, then say \"start setup\" in the new builder agent.",
+  "author": {
+    "name": "Sulus",
+    "url": "https://sulus.ai"
+  },
+  "homepage": "https://sulus.ai",
+  "repository": "https://github.com/SulusAI/sulus-assist-agent-builder-plugin"
+}
